@@ -1,0 +1,47 @@
+{
+  "id": "deposit-then-redeem",
+  "version": "1.0.0",
+  "description": "User deposits then redeems to validate accounting path",
+  "steps": [
+    {
+      "type": "tx",
+      "label": "deposit",
+      "contract": "Vault",
+      "function": "deposit",
+      "args": [
+        "1000000000000000000",
+        "0x1111111111111111111111111111111111111111"
+      ],
+      "from": "0x1111111111111111111111111111111111111111"
+    },
+    {
+      "type": "call",
+      "label": "check-balance",
+      "contract": "Vault",
+      "function": "balanceOf",
+      "args": [
+        "0x1111111111111111111111111111111111111111"
+      ]
+    },
+    {
+      "type": "expect",
+      "label": "balance-must-be-positive",
+      "expect": {
+        "op": ">",
+        "value": "0"
+      }
+    },
+    {
+      "type": "tx",
+      "label": "redeem",
+      "contract": "Vault",
+      "function": "redeem",
+      "args": [
+        "500000000000000000",
+        "0x1111111111111111111111111111111111111111",
+        "0x1111111111111111111111111111111111111111"
+      ],
+      "from": "0x1111111111111111111111111111111111111111"
+    }
+  ]
+}

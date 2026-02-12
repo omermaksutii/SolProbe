@@ -1,0 +1,9 @@
+# Default ownership
+* @omermaksutii
+
+# API and engines
+/apps/api/ @omermaksutii
+/packages/ @omermaksutii
+
+# UI
+/apps/web/ @omermaksutii

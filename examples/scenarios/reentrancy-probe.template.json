@@ -1,0 +1,38 @@
+{
+  "id": "reentrancy-probe-template",
+  "version": "1.0.0",
+  "description": "Template for attacker callback flow and post-state checks",
+  "steps": [
+    {
+      "type": "tx",
+      "label": "attacker-prime",
+      "contract": "AttackHarness",
+      "function": "prime",
+      "txMode": "simulate",
+      "args": []
+    },
+    {
+      "type": "tx",
+      "label": "attack-call",
+      "contract": "AttackHarness",
+      "function": "attack",
+      "txMode": "simulate",
+      "args": []
+    },
+    {
+      "type": "call",
+      "label": "victim-balance-post",
+      "contract": "Victim",
+      "function": "balanceOf",
+      "args": ["0x0000000000000000000000000000000000000000"]
+    },
+    {
+      "type": "expect",
+      "label": "balance-not-drained",
+      "expect": {
+        "op": "!=",
+        "value": "0"
+      }
+    }
+  ]
+}

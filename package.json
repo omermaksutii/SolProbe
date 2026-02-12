@@ -1,0 +1,57 @@
+{
+  "name": "solprobe",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "author": "SolProbe Contributors",
+  "description": "Open-source multi-chain smart contract test, simulation, and auto-audit platform",
+  "homepage": "https://github.com/omermaksutii/SolProbe",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/omermaksutii/SolProbe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/omermaksutii/SolProbe/issues"
+  },
+  "keywords": [
+    "solidity",
+    "smart-contracts",
+    "security",
+    "audit",
+    "multichain",
+    "berachain",
+    "evm",
+    "foundry",
+    "simulation",
+    "web3"
+  ],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "ci:check": "bash scripts/ci-check.sh",
+    "audit:local": "bash scripts/run-audit.sh",
+    "sim:local": "bash scripts/run-local-sim.sh",
+    "test:api": "node --test --import tsx apps/api/test/**/*.test.ts",
+    "dev:api": "node --import tsx apps/api/src/server.ts",
+    "dev:web": "npm run dev --workspace @solprobe/web",
+    "build:web": "npm run build --workspace @solprobe/web",
+    "job:example": "node --import tsx apps/api/src/run-example.ts examples/jobs/counter-job.json",
+    "job:multi-example": "node --import tsx apps/api/src/run-multi-example.ts examples/jobs/counter-multichain-job.json",
+    "job:campaign-example": "node --import tsx apps/api/src/run-campaign-example.ts examples/campaigns/phase3-security-campaign.json",
+    "job:replay": "node --import tsx apps/api/src/replay-run.ts",
+    "risk:delta": "node --import tsx apps/api/src/risk-delta.ts"
+  },
+  "dependencies": {
+    "viem": "^2.38.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

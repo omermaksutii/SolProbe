@@ -1,0 +1,37 @@
+# Node
+node_modules/
+dist/
+build/
+coverage/
+
+# Package managers
+yarn.lock
+pnpm-lock.yaml
+
+# Env
+.env
+.env.*
+!.env.example
+
+# IDE/OS
+.DS_Store
+.idea/
+.vscode/
+
+# Foundry/Hardhat artifacts
+out/
+cache/
+artifacts/
+typechain-types/
+
+# Next.js
+.next/
+.vercel/
+.turbo/
+
+# Logs
+*.log
+
+# Local simulation runtime
+.solprobe-python/
+.solprobe-tmp/

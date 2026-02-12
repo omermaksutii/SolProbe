@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a reproducible problem in SolProbe
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please include steps to reproduce and relevant chain/contract context.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What went wrong?
+      placeholder: Briefly describe the issue
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps, payloads, and commands
+      placeholder: |
+        1. Start API with ...
+        2. Run request ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: What should have happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node version, tool versions (forge/anvil/slither), chain(s)
+      placeholder: macOS 14, Node 22, forge 1.0.0, chain=berachain
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / output
+      description: Paste error output or screenshots
+      render: shell

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SolProbe Console</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div class="hero-main">
+          <p class="kicker">SolProbe</p>
+          <h1>Test, Simulate, Audit Across Chains</h1>
+          <p class="subtitle">
+            ABI-native contract lab with backend simulation engines, fork execution, and wallet flow.
+          </p>
+          <div class="hero-tags" aria-label="platform capabilities">
+            <span class="tag-pill">Multi-Chain EVM</span>
+            <span class="tag-pill">Fork + Replay</span>
+            <span class="tag-pill">Auto-Audit</span>
+            <span class="tag-pill">Wallet Connected</span>
+          </div>
+        </div>
+        <aside class="hero-side" aria-label="execution pipeline">
+          <p class="hero-side-label">Execution Pipeline</p>
+          <div class="flow-grid">
+            <span>Upload ABI</span>
+            <span>Auto Detect</span>
+            <span>Run Function</span>
+            <span>Compare Risk</span>
+          </div>
+        </aside>
+      </header>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Multi-Chain Runner</h2>
+            <p class="panel-subtitle">Launch scenarios and campaigns across selected chains.</p>
+          </div>
+          <span class="chip chip-live">Live Console</span>
+        </div>
+
+        <div class="row">
+          <label for="apiBase">API Base URL</label>
+          <input id="apiBase" type="text" value="http://127.0.0.1:4100" />
+        </div>
+
+        <div class="row">
+          <label>Chains</label>
+          <div class="chain-grid">
+            <label class="pill"><input type="checkbox" value="ethereum" checked />Ethereum</label>
+            <label class="pill"><input type="checkbox" value="arbitrum" checked />Arbitrum</label>
+            <label class="pill"><input type="checkbox" value="base" checked />Base</label>
+            <label class="pill"><input type="checkbox" value="berachain" checked />Berachain</label>
+            <label class="pill"><input type="checkbox" value="polygon" />Polygon</label>
+            <label class="pill"><input type="checkbox" value="bsc" />BSC</label>
+            <label class="pill"><input type="checkbox" value="anvil" />Anvil</label>
+          </div>
+        </div>
+
+        <div class="row field-grid field-grid-3">
+          <div>
+            <label for="contractAlias">Contract Alias</label>
+            <input id="contractAlias" type="text" placeholder="Auto-detect from ABI/Solidity" />
+          </div>
+          <div>
+            <label for="contractAddress">Contract Address (selected alias)</label>
+            <input
+              id="contractAddress"
+              type="text"
+              value="0x2222222222222222222222222222222222222222"
+            />
+          </div>
+          <div>
+            <label for="senderAddress">Default Sender</label>
+            <input
+              id="senderAddress"
+              type="text"
+              value="0x1111111111111111111111111111111111111111"
+            />
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="txMode">Transaction Mode</label>
+          <select id="txMode">
+            <option value="simulate" selected>Dry Run (no state mutation)</option>
+            <option value="execute">Execute (stateful tx)</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label for="scenarioJson">Scenario JSON</label>
+          <textarea id="scenarioJson"></textarea>
+        </div>
+
+        <div class="actions">
+          <button id="runButton" type="button">Run Multi-Chain Probe</button>
+          <button id="runCampaignButton" type="button">Run Security Campaign</button>
+          <button id="sampleButton" class="ghost" type="button">Load Dry-Run Scenario</button>
+          <button id="statefulSampleButton" class="ghost" type="button">Load Stateful Scenario</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Auto Contract Lab</h2>
+            <p class="panel-subtitle">
+              Upload ABI/Solidity, auto-generate function inputs, and run test or wallet execution.
+            </p>
+          </div>
+          <span class="chip">ABI Driven</span>
+        </div>
+
+        <div class="row field-grid field-grid-2">
+          <div>
+            <label for="contractInputType">Input Type</label>
+            <select id="contractInputType">
+              <option value="abi" selected>ABI JSON</option>
+              <option value="solidity">Solidity Source</option>
+            </select>
+          </div>
+          <div>
+            <label for="singleChainSelect">Single Test Chain</label>
+            <select id="singleChainSelect"></select>
+          </div>
+        </div>
+
+        <div class="row field-grid field-grid-2">
+          <div>
+            <label for="scenarioId">Generated Scenario ID</label>
+            <input id="scenarioId" type="text" value="all-functions-smoke" />
+          </div>
+          <div>
+            <label for="contractSelect">Detected Contract</label>
+            <select id="contractSelect"></select>
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="contractFileInput">Upload ABI or Solidity File</label>
+          <input id="contractFileInput" type="file" />
+        </div>
+
+        <div class="row">
+          <label for="contractSourceInput">ABI JSON / Solidity Source</label>
+          <textarea
+            id="contractSourceInput"
+            placeholder="Paste ABI array JSON or Solidity source here"
+          ></textarea>
+        </div>
+
+        <div class="actions">
+          <button id="analyzeContractButton" class="ghost" type="button">Analyze Contract</button>
+          <button id="generateSmokeScenarioButton" class="ghost" type="button">
+            Generate All-Function Scenario
+          </button>
+          <button id="connectWalletButton" class="ghost" type="button">Connect Wallet</button>
+        </div>
+
+        <div class="row field-grid field-grid-2">
+          <div>
+            <label for="functionSelect">Function</label>
+            <select id="functionSelect"></select>
+          </div>
+          <div>
+            <label for="functionRunMode">Function Run Mode</label>
+            <select id="functionRunMode">
+              <option value="backend-simulate" selected>Backend Simulate</option>
+              <option value="backend-execute">Backend Execute</option>
+              <option value="backend-fork">Fork + Simulate</option>
+              <option value="wallet">Wallet (Read/Write)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <label>Detected Functions</label>
+          <div id="functionCatalog" class="function-catalog"></div>
+        </div>
+
+        <div class="row field-grid field-grid-2">
+          <div>
+            <label for="functionValueWei">Value (wei, optional)</label>
+            <input id="functionValueWei" type="text" placeholder="0" />
+          </div>
+          <div>
+            <label>Sender</label>
+            <p class="status-text">Uses the global <code>Default Sender</code> field above.</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <label>Function Inputs</label>
+          <div id="functionArgsContainer" class="input-grid"></div>
+        </div>
+
+        <div class="row">
+          <label class="inline-check">
+            <input id="includeAuditOnFunctionRun" type="checkbox" />
+            Include audit on function run
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="runFunctionButton" type="button">Run Selected Function</button>
+        </div>
+
+        <p id="walletStatus" class="status-text">Wallet: not connected</p>
+
+        <div class="output-grid">
+          <article class="output-card">
+            <h3>Introspection</h3>
+            <pre id="introspectionOutput" class="output">No contract analyzed yet.</pre>
+          </article>
+          <article class="output-card">
+            <h3>Function Result</h3>
+            <pre id="functionResultOutput" class="output">No function run yet.</pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Run Summary</h2>
+            <p class="panel-subtitle">Topline chain pass-rate and audit score.</p>
+          </div>
+          <span class="chip">Realtime</span>
+        </div>
+
+        <div id="summary" class="summary-grid">
+          <article class="metric">
+            <p>Requested Chains</p>
+            <strong>-</strong>
+          </article>
+          <article class="metric">
+            <p>Passed Chains</p>
+            <strong>-</strong>
+          </article>
+          <article class="metric">
+            <p>Failed Chains</p>
+            <strong>-</strong>
+          </article>
+          <article class="metric">
+            <p>Audit Score</p>
+            <strong>-</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Campaign Output</h2>
+            <p class="panel-subtitle">Security campaign rollup and gate decisions.</p>
+          </div>
+        </div>
+        <pre id="campaignOutput" class="output">No campaign run yet.</pre>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Run History</h2>
+            <p class="panel-subtitle">Replay, compare, and inspect previous executions.</p>
+          </div>
+        </div>
+
+        <div class="row field-grid field-grid-2">
+          <div>
+            <label for="historyRunId">Run ID</label>
+            <select id="historyRunId"></select>
+          </div>
+          <div>
+            <label for="diffOtherRunId">Diff Against Run ID</label>
+            <input id="diffOtherRunId" type="text" placeholder="Paste another run id" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="refreshRunsButton" class="ghost" type="button">Refresh Runs</button>
+          <button id="replayRunButton" class="ghost" type="button">Replay Selected Run</button>
+          <button id="loadDiffButton" class="ghost" type="button">Load Run Diff</button>
+        </div>
+
+        <pre id="runsOutput" class="output">No runs loaded yet.</pre>
+      </section>
+
+      <div class="panel-grid panel-grid-2">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Per-Chain Results</h2>
+          </div>
+          <pre id="chainsOutput" class="output">No run yet.</pre>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Chain Comparison</h2>
+          </div>
+          <pre id="comparisonOutput" class="output">No run yet.</pre>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Audit Findings</h2>
+          </div>
+          <pre id="auditOutput" class="output">No run yet.</pre>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Run Diff</h2>
+          </div>
+          <pre id="diffOutput" class="output">No diff loaded yet.</pre>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Scenario Packs</h2>
+            <p class="panel-subtitle">Load reusable scenario templates.</p>
+          </div>
+          <button id="loadPacksButton" class="ghost" type="button">Load Packs</button>
+        </div>
+        <pre id="packsOutput" class="output">No packs loaded yet.</pre>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

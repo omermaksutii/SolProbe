@@ -1,0 +1,21 @@
+{
+  "name": "@solprobe/web",
+  "version": "0.2.0",
+  "private": true,
+  "description": "SolProbe Next.js control center for multichain smart contract testing and simulation",
+  "homepage": "https://github.com/omermaksutii/SolProbe",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/omermaksutii/SolProbe.git"
+  },
+  "scripts": {
+    "dev": "next dev -p ${SOLPROBE_WEB_PORT:-4200}",
+    "build": "next build",
+    "start": "next start -p ${SOLPROBE_WEB_PORT:-4200}"
+  },
+  "dependencies": {
+    "next": "^15.1.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "campaignId": "phase3-security-depth",
+  "title": "Phase 3 Security Depth Campaign",
+  "chainKeys": ["anvil"],
+  "scenarios": [
+    {
+      "id": "reentrancy-guard-smoke",
+      "tags": ["reentrancy", "critical-path"],
+      "scenario": {
+        "id": "reentrancy-guard-smoke",
+        "version": "1.0.0",
+        "description": "Smoke assertion placeholder for reentrancy guard behavior",
+        "steps": [
+          {
+            "type": "expect",
+            "label": "placeholder-assert",
+            "expect": { "op": "=", "value": "0" }
+          }
+        ]
+      },
+      "context": {
+        "contracts": {}
+      }
+    },
+    {
+      "id": "oracle-drift-guard-smoke",
+      "tags": ["oracle", "price-integrity"],
+      "scenario": {
+        "id": "oracle-drift-guard-smoke",
+        "version": "1.0.0",
+        "description": "Smoke assertion placeholder for oracle manipulation resistance",
+        "steps": [
+          {
+            "type": "expect",
+            "label": "placeholder-assert",
+            "expect": { "op": "=", "value": "0" }
+          }
+        ]
+      },
+      "context": {
+        "contracts": {}
+      }
+    },
+    {
+      "id": "privilege-escalation-smoke",
+      "tags": ["access-control", "admin-safety"],
+      "scenario": {
+        "id": "privilege-escalation-smoke",
+        "version": "1.0.0",
+        "description": "Smoke assertion placeholder for unauthorized admin actions",
+        "steps": [
+          {
+            "type": "expect",
+            "label": "placeholder-assert",
+            "expect": { "op": "=", "value": "0" }
+          }
+        ]
+      },
+      "context": {
+        "contracts": {}
+      }
+    }
+  ],
+  "audit": {
+    "contractsRoot": "contracts"
+  },
+  "gates": {
+    "minAverageAuditScore": 70,
+    "maxFailedScenarios": 3,
+    "failOnAnyCritical": true
+  }
+}

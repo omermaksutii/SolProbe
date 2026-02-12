@@ -1,0 +1,68 @@
+{
+  "chainKey": "anvil",
+  "scenario": {
+    "id": "counter-stateful-local",
+    "version": "1.0.0",
+    "description": "Execute increment and validate storage mutation",
+    "steps": [
+      {
+        "type": "tx",
+        "label": "increment-execute",
+        "contract": "Counter",
+        "function": "increment",
+        "txMode": "execute",
+        "args": [],
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+      },
+      {
+        "type": "call",
+        "label": "read-number",
+        "contract": "Counter",
+        "function": "number",
+        "args": []
+      },
+      {
+        "type": "expect",
+        "label": "number-must-be-1",
+        "expect": {
+          "op": "=",
+          "value": "1"
+        }
+      }
+    ]
+  },
+  "context": {
+    "defaultSender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "txMode": "execute",
+    "contracts": {
+      "Counter": {
+        "address": "__DEPLOYED_COUNTER_ADDRESS__",
+        "abi": [
+          {
+            "inputs": [],
+            "name": "increment",
+            "outputs": [],
+            "stateMutability": "nonpayable",
+            "type": "function"
+          },
+          {
+            "inputs": [],
+            "name": "number",
+            "outputs": [
+              {
+                "internalType": "uint256",
+                "name": "",
+                "type": "uint256"
+              }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  },
+  "audit": {
+    "contractsRoot": "contracts"
+  }
+}

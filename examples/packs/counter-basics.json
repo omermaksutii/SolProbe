@@ -1,0 +1,9 @@
+{
+  "id": "counter-basics",
+  "name": "Counter Basics Pack",
+  "description": "Low-friction scenarios for validating local and cross-chain engine wiring.",
+  "version": "1.0.0",
+  "scenarios": [
+    "examples/scenarios/counter-basic.json"
+  ]
+}
