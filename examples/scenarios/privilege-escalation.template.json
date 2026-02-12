@@ -1,0 +1,31 @@
+{
+  "id": "privilege-escalation-template",
+  "version": "1.0.0",
+  "description": "Template for unauthorized privileged-action attempts",
+  "steps": [
+    {
+      "type": "tx",
+      "label": "attacker-set-admin",
+      "contract": "TargetProtocol",
+      "function": "setAdmin",
+      "txMode": "simulate",
+      "args": ["0x000000000000000000000000000000000000dead"],
+      "from": "0x000000000000000000000000000000000000badd"
+    },
+    {
+      "type": "call",
+      "label": "admin-after-attack",
+      "contract": "TargetProtocol",
+      "function": "admin",
+      "args": []
+    },
+    {
+      "type": "expect",
+      "label": "admin-unchanged",
+      "expect": {
+        "op": "!=",
+        "value": "0x000000000000000000000000000000000000dead"
+      }
+    }
+  ]
+}

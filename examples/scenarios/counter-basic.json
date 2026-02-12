@@ -1,0 +1,31 @@
+{
+  "id": "counter-dry-run",
+  "version": "1.0.0",
+  "description": "Dry-run counter probe",
+  "steps": [
+    {
+      "type": "tx",
+      "label": "increment",
+      "contract": "Counter",
+      "function": "increment",
+      "txMode": "simulate",
+      "args": [],
+      "from": "0x1111111111111111111111111111111111111111"
+    },
+    {
+      "type": "call",
+      "label": "read-number",
+      "contract": "Counter",
+      "function": "number",
+      "args": []
+    },
+    {
+      "type": "expect",
+      "label": "number-should-be-empty",
+      "expect": {
+        "op": "=",
+        "value": "0x"
+      }
+    }
+  ]
+}

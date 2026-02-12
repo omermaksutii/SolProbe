@@ -1,0 +1,68 @@
+{
+  "chainKey": "ethereum",
+  "scenario": {
+    "id": "counter-dry-run",
+    "version": "1.0.0",
+    "description": "Dry-run counter probe",
+    "steps": [
+      {
+        "type": "tx",
+        "label": "increment-dry",
+        "contract": "Counter",
+        "function": "increment",
+        "txMode": "simulate",
+        "args": [],
+        "from": "0x1111111111111111111111111111111111111111"
+      },
+      {
+        "type": "call",
+        "label": "read-number",
+        "contract": "Counter",
+        "function": "number",
+        "args": []
+      },
+      {
+        "type": "expect",
+        "label": "number-should-be-empty",
+        "expect": {
+          "op": "=",
+          "value": "0x"
+        }
+      }
+    ]
+  },
+  "context": {
+    "defaultSender": "0x1111111111111111111111111111111111111111",
+    "txMode": "simulate",
+    "contracts": {
+      "Counter": {
+        "address": "0x2222222222222222222222222222222222222222",
+        "abi": [
+          {
+            "inputs": [],
+            "name": "increment",
+            "outputs": [],
+            "stateMutability": "nonpayable",
+            "type": "function"
+          },
+          {
+            "inputs": [],
+            "name": "number",
+            "outputs": [
+              {
+                "internalType": "uint256",
+                "name": "",
+                "type": "uint256"
+              }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  },
+  "audit": {
+    "contractsRoot": "contracts"
+  }
+}

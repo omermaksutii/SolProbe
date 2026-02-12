@@ -1,0 +1,11 @@
+{
+  "id": "core-security",
+  "name": "Core Security Pack",
+  "description": "Baseline adversarial probes for Solidity protocols.",
+  "version": "1.0.0",
+  "scenarios": [
+    "examples/scenarios/reentrancy-probe.template.json",
+    "examples/scenarios/oracle-drift.template.json",
+    "examples/scenarios/privilege-escalation.template.json"
+  ]
+}

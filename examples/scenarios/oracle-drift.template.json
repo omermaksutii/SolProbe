@@ -1,0 +1,45 @@
+{
+  "id": "oracle-drift-template",
+  "version": "1.0.0",
+  "description": "Template for oracle drift and guardrail validation",
+  "steps": [
+    {
+      "type": "call",
+      "label": "price-before",
+      "contract": "OracleAwareVault",
+      "function": "latestPrice",
+      "args": []
+    },
+    {
+      "type": "tx",
+      "label": "apply-extreme-price",
+      "contract": "MockOracle",
+      "function": "setPrice",
+      "txMode": "simulate",
+      "args": ["1"]
+    },
+    {
+      "type": "tx",
+      "label": "rebalance-under-drift",
+      "contract": "OracleAwareVault",
+      "function": "rebalance",
+      "txMode": "simulate",
+      "args": []
+    },
+    {
+      "type": "call",
+      "label": "paused-state",
+      "contract": "OracleAwareVault",
+      "function": "paused",
+      "args": []
+    },
+    {
+      "type": "expect",
+      "label": "must-pause-on-extreme-drift",
+      "expect": {
+        "op": "=",
+        "value": "true"
+      }
+    }
+  ]
+}
