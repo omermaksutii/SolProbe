@@ -33,7 +33,7 @@
     "ci:check": "bash scripts/ci-check.sh",
     "audit:local": "bash scripts/run-audit.sh",
     "sim:local": "bash scripts/run-local-sim.sh",
-    "test:api": "node --test --import tsx apps/api/test/**/*.test.ts",
+    "test:api": "node --test --import tsx apps/api/test/*.test.ts",
     "dev:api": "node --import tsx apps/api/src/server.ts",
     "dev:web": "npm run dev --workspace @solprobe/web",
     "build:web": "npm run build --workspace @solprobe/web",
