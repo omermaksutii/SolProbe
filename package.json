@@ -44,7 +44,7 @@
     "risk:delta": "node --import tsx apps/api/src/risk-delta.ts"
   },
   "dependencies": {
-    "viem": "^2.38.6"
+    "viem": "^2.46.2"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
